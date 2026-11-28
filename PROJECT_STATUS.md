@@ -4,7 +4,7 @@
 
 ## Links
 - Repo: https://github.com/ArmanGrigoryan/stockpilot (branch `main`)
-- Live demo: (set after deploy)
+- Live demo: https://stockpilot-wheat.vercel.app (Vercel Hobby + Neon free Postgres)
 - Demo logins (fake): `owner@stockpilot.demo` (owner), `staff@stockpilot.demo` (staff), password `demo1234`
 
 ## Architecture
@@ -13,6 +13,7 @@ Same foundation as 01-11, new domain: Category, Product, Variant (SKU, price, in
 ## Verified (actually run)
 - `npx vitest run`: 27 passed (11 rules; 16 integration: purchase ledger row with balance, invalid quantities, oversell refused with nothing changed, all-or-nothing multi-line sale, 10 simultaneous sales of 4 units sell exactly 4, transfer pair with shared reference, same-warehouse and short-source refused, 12 opposite simultaneous transfers without deadlock, adjustment reason required and never below zero, count records difference and nothing when equal, database rejects ledger UPDATE/DELETE and negative stock, duplicate/invalid SKU, update variant, enquiry never changes stock, inactive variant cannot move).
 - Playwright e2e locally: 4 passed (EN/NL/FR, search, category filter, honest availability, no cost/supplier data in public HTML, sitemap with products; enquiry leaves stock unchanged; login guard and owner-only pages; full stock journey receive/oversell refused/sale/transfer/same-warehouse refused/adjust/count with exact levels, ledger rows and public availability, owner-only cost value).
+- Playwright e2e against the production URL: 4 passed.
 - `npm run build`, `npx tsc --noEmit`, `npx eslint src prisma` clean; `node scripts/check-i18n.mjs` ok.
 - A real bug was found and fixed during testing: queued transfers waiting on the advisory lock exceeded Prisma's 5 s default transaction timeout under contention; stock transactions now use a 30 s timeout / 15 s max wait (nothing was ever partially applied).
 
