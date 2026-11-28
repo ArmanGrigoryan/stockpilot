@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* GaragePro identity: warm charcoal, brass and cream, serif display type. */
+/* StockPilot identity: navy and cobalt on cool grey. */
 :root {
-  --bg: #f0faf8;
-  --surface: #fbfffe;
-  --ink: #12302e;
-  --muted: #4c6b68;
-  --line: #cfe6e2;
-  --brass: #0b7a74;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #566178;
+  --line: #d7deec;
+  --brass: #2a47c9;
   --brass-ink: #ffffff;
-  --charcoal: #0e3b38;
+  --charcoal: #14213d;
   --danger: #a3261c;
   --ok: #2f6b3a;
 }

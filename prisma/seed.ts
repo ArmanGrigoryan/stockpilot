@@ -66,7 +66,7 @@ async function main() {
 
   const main = await db.warehouse.create({ data: { code: "MAIN", name: "Main warehouse" } });
   const shop = await db.warehouse.create({ data: { code: "SHOP", name: "Showroom" } });
-  const suppliers = [];
+  const suppliers: Awaited<ReturnType<typeof db.supplier.create>>[] = [];
   for (const s of [["Nordic Textiles BV", "orders@nordic-textiles.example"], ["Kiln & Co", "sales@kiln-co.example"], ["Deskworks Trading", "hello@deskworks.example"]]) suppliers.push(await db.supplier.create({ data: { name: s[0], email: s[1] } }));
   const supplierFor = (pIdx: number) => suppliers[pIdx <= 1 ? 0 : pIdx <= 3 ? 1 : 2].id;
 
